@@ -33,7 +33,8 @@ const ROUTINE = [
     { name: 'Extensión tríceps sobre cabeza (cuerda)', g: 'Tríceps', range: [10, 15], kind: 'maquina' },
     { name: 'Extensión de tríceps cuerda', g: 'Tríceps', range: [10, 15], kind: 'maquina' }] },
   { k: 'V', name: 'Viernes', title: 'Torso.', groups: 'Pecho · Hombro · Espalda', ex: [
-    { name: 'PB plano', g: 'Pecho', range: [6, 10], kind: 'barra' },
+    { name: 'PB plano', g: 'Pecho', range: [6, 10], variants: [
+      { name: 'Barra', kind: 'barra' }, { name: 'Mancuernas', kind: 'mancuerna' }, { name: 'Smith', kind: 'barra' }] },
     { name: 'Contractora', g: 'Pecho', range: [10, 15], kind: 'maquina' },
     { name: 'Contractora de hombro', g: 'Hombro', range: [10, 15], kind: 'maquina' },
     { name: 'Elevaciones laterales', g: 'Hombro', range: [12, 15], kind: 'mancuerna' },
