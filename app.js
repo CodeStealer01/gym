@@ -13,7 +13,7 @@ const ROUTINE = [
     { name: 'Press militar', g: 'Hombro', range: [6, 10], variants: [
       { name: 'Smith', kind: 'barra' }, { name: 'Mancuernas', kind: 'mancuerna' }] },
     { name: 'Elevaciones laterales', g: 'Hombro', range: [12, 15], kind: 'mancuerna' },
-    { name: 'Extensión unilateral sobre cabeza', g: 'Tríceps', range: [10, 15], kind: 'maquina' }] },
+    { name: 'Extensión sobre cabeza a dos brazos', g: 'Tríceps', range: [10, 15], kind: 'maquina' }] },
   { k: 'M', name: 'Martes', title: 'Espalda.', groups: 'Espalda · Bíceps', ex: [
     { name: 'Peso muerto', g: 'Espalda', range: [6, 10], kind: 'barra' },
     { name: 'Jalón agarre largo', g: 'Espalda', range: [8, 12], kind: 'maquina' },
@@ -67,6 +67,14 @@ function loadDb() {
 }
 let db = loadDb();
 function persist() { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) { toast('No se ha podido guardar en el dispositivo'); } }
+// Ejercicios renombrados: pasa su historial al nombre nuevo
+(function migrate() {
+  const MAP = { 'extension-unilateral-sobre-cabeza': 'extension-sobre-cabeza-a-dos-brazos' }; let ch = false;
+  db.sessions.forEach((s) => { Object.keys(s.sets).forEach((k) => { const p = k.split('@'); if (MAP[p[0]]) {
+    const nk = MAP[p[0]] + '@' + p[1]; s.sets[nk] = (s.sets[nk] || []).concat(s.sets[k]); delete s.sets[k]; ch = true; } }); });
+  if (MAP[db.pid]) { db.pid = MAP[db.pid]; ch = true; }
+  if (ch) persist();
+})();
 
 const TODAY = () => iso(new Date());
 function sessionFor(day, create) {
