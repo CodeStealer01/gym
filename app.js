@@ -6,45 +6,52 @@
 
 // ---------- Rutina ----------
 const ROUTINE = [
-  { k: 'L', name: 'Lunes', title: 'Pecho.', groups: 'Pecho · Hombro · Tríceps', ex: [
+  { k: 'L', name: 'Lunes', title: 'Pecho.', groups: 'Pecho · Hombro · Tríceps · Abdomen', ex: [
     { name: 'PB inclinado', g: 'Pecho', range: [6, 10], variants: [
       { name: 'Smith', kind: 'barra' }, { name: 'Mancuernas', kind: 'mancuerna' }, { name: 'Barra', kind: 'barra' }] },
     { name: 'Contractora', g: 'Pecho', range: [10, 15], kind: 'maquina' },
     { name: 'Press militar', g: 'Hombro', range: [6, 10], variants: [
       { name: 'Smith', kind: 'barra' }, { name: 'Mancuernas', kind: 'mancuerna' }] },
-    { name: 'Elevaciones laterales', g: 'Hombro', range: [12, 15], kind: 'mancuerna' },
-    { name: 'Extensión sobre cabeza a dos brazos', g: 'Tríceps', range: [10, 15], kind: 'maquina' }] },
-  { k: 'M', name: 'Martes', title: 'Espalda.', groups: 'Espalda · Bíceps', ex: [
-    { name: 'Peso muerto', g: 'Espalda', range: [6, 10], kind: 'barra' },
+    { name: 'Elevaciones laterales', g: 'Hombro', range: [12, 15], kind: 'mancuerna', sets: 4 },
+    { name: 'Extensión sobre cabeza a dos brazos', g: 'Tríceps', range: [10, 15], kind: 'maquina' },
+    { name: 'Crunch', g: 'Abdomen', range: [10, 15], variants: [
+      { name: 'Polea', title: 'Crunch en polea', kind: 'maquina' }, { name: 'Máquina', title: 'Crunch en máquina', kind: 'maquina' }] }] },
+  { k: 'M', name: 'Martes', title: 'Espalda.', groups: 'Espalda · Bíceps · Braquial', ex: [
+    { name: 'Remo con mancuernas en banco', g: 'Espalda', range: [6, 10], kind: 'mancuerna' },
     { name: 'Jalón agarre largo', g: 'Espalda', range: [8, 12], kind: 'maquina' },
     { name: 'Jalón agarre corto', g: 'Espalda', range: [8, 12], kind: 'maquina' },
     { name: 'Remo sentado unilateral', g: 'Espalda', range: [8, 12], kind: 'maquina' },
-    { name: 'Curl de bíceps sentado', g: 'Bíceps', range: [8, 12], kind: 'mancuerna' }] },
+    { name: 'Barra Z o curl', g: 'Bíceps', range: [8, 12], variants: [
+      { name: 'Barra Z', title: 'Barra Z agarre prono', kind: 'barra' }, { name: 'Curl sentado', title: 'Curl de bíceps sentado', kind: 'mancuerna' }] }] },
   { k: 'X', name: 'Miércoles', title: 'Pierna.', groups: 'Cuádriceps · Femoral · Glúteo', ex: [
     { name: 'Sentadilla', g: 'Pierna', range: [6, 10], kind: 'barra' },
     { name: 'Jaca', g: 'Pierna', range: [8, 12], kind: 'maquina' },
     { name: 'Extensión de cuádriceps', g: 'Pierna', range: [10, 15], kind: 'maquina' },
     { name: 'Femoral tumbado', g: 'Pierna', range: [10, 15], kind: 'maquina' },
     { name: 'Abductores', g: 'Pierna', range: [12, 15], kind: 'maquina' }] },
-  { k: 'J', name: 'Jueves', title: 'Brazo.', groups: 'Bíceps · Braquial · Tríceps', ex: [
+  { k: 'J', name: 'Jueves', title: 'Brazo.', groups: 'Brazo · Abdomen', ex: [
     { name: 'Curl de bíceps sentado', g: 'Bíceps', range: [8, 12], kind: 'mancuerna' },
     { name: 'Curl bayesian', g: 'Bíceps', range: [10, 15], kind: 'maquina' },
     { name: 'Barra Z frontal', g: 'Bíceps', range: [8, 12], kind: 'barra' },
     { name: 'Extensión tríceps sobre cabeza (cuerda)', g: 'Tríceps', range: [10, 15], kind: 'maquina' },
-    { name: 'Extensión de tríceps cuerda', g: 'Tríceps', range: [10, 15], kind: 'maquina' }] },
+    { name: 'Extensión de tríceps cuerda', g: 'Tríceps', range: [10, 15], kind: 'maquina' },
+    { name: 'Crunch', g: 'Abdomen', range: [10, 15], variants: [
+      { name: 'Polea', title: 'Crunch en polea', kind: 'maquina' }, { name: 'Máquina', title: 'Crunch en máquina', kind: 'maquina' }] },
+    { name: 'Elevaciones de piernas colgado', g: 'Abdomen', range: [10, 15], kind: 'mancuerna', bw: true }] },
   { k: 'V', name: 'Viernes', title: 'Torso.', groups: 'Pecho · Hombro · Espalda', ex: [
     { name: 'PB plano', g: 'Pecho', range: [6, 10], variants: [
       { name: 'Barra', kind: 'barra' }, { name: 'Mancuernas', kind: 'mancuerna' }, { name: 'Smith', kind: 'barra' }] },
     { name: 'Contractora', g: 'Pecho', range: [10, 15], kind: 'maquina' },
     { name: 'Contractora de hombro', g: 'Hombro', range: [10, 15], kind: 'maquina' },
-    { name: 'Elevaciones laterales', g: 'Hombro', range: [12, 15], kind: 'mancuerna' },
+    { name: 'Elevaciones laterales', g: 'Hombro', range: [12, 15], kind: 'mancuerna', sets: 4 },
     { name: 'Jalón al pecho', g: 'Espalda', range: [8, 12], kind: 'maquina' },
     { name: 'Remo sentado', g: 'Espalda', range: [8, 12], kind: 'maquina' }] }
 ];
-const GROUP_ORDER = ['Pecho', 'Hombro', 'Tríceps', 'Espalda', 'Bíceps', 'Pierna'];
+const GROUP_ORDER = ['Pecho', 'Hombro', 'Tríceps', 'Espalda', 'Bíceps', 'Pierna', 'Abdomen'];
 const STEP = { barra: 2.5, mancuerna: 2, maquina: 2.5 }; // salto recomendado al subir
 const KG_STEP = 1;                                       // botones −/+
-const SETS = 3;
+const SETS = 3; // series por defecto (un ejercicio puede tener las suyas con sets: N)
+const setsOf = (e) => e.sets || SETS;
 const restFor = (lo) => lo <= 6 ? 150 : lo <= 8 ? 120 : 90;
 
 // ---------- Utilidades ----------
@@ -53,6 +60,7 @@ const WD = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'S�
 const $ = (sel, el) => (el || document).querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = (n) => String(Math.round(n * 100) / 100).replace('.', ',');
+const wfmt = (e, w) => e.bw && !w ? 'PC' : fmt(w); // PC = peso corporal
 const parseKg = (t) => { const v = parseFloat(String(t).replace(',', '.')); return isFinite(v) && v >= 0 ? v : null; };
 const clock = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -70,8 +78,9 @@ function persist() { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } c
 // Ejercicios renombrados: pasa su historial al nombre nuevo
 (function migrate() {
   const MAP = { 'extension-unilateral-sobre-cabeza': 'extension-sobre-cabeza-a-dos-brazos' }; let ch = false;
-  db.sessions.forEach((s) => { Object.keys(s.sets).forEach((k) => { const p = k.split('@'); if (MAP[p[0]]) {
-    const nk = MAP[p[0]] + '@' + p[1]; s.sets[nk] = (s.sets[nk] || []).concat(s.sets[k]); delete s.sets[k]; ch = true; } }); });
+  const KEYMAP = { 'curl-de-biceps-sentado@1': 'barra-z-o-curl~curl-sentado@1' }; // curl del martes
+  db.sessions.forEach((s) => { Object.keys(s.sets).forEach((k) => { const p = k.split('@'); const nk = KEYMAP[k] || (MAP[p[0]] ? MAP[p[0]] + '@' + p[1] : null); if (nk) {
+    s.sets[nk] = (s.sets[nk] || []).concat(s.sets[k]); delete s.sets[k]; ch = true; } }); });
   if (MAP[db.pid]) { db.pid = MAP[db.pid]; ch = true; }
   if (ch) persist();
 })();
@@ -88,8 +97,9 @@ function exAt(day, i) {
   const vi = e.variants ? Math.min(db.variants[vkey] || 0, e.variants.length - 1) : 0;
   const kind = e.variants ? e.variants[vi].kind : e.kind;
   const pid = slug(e.name) + (e.variants ? '~' + slug(e.variants[vi].name) : '');
-  return Object.assign({}, e, { i: i, vi: vi, vkey: vkey, kind: kind, pid: pid, lkey: pid + '@' + day,
-    label: e.name + (e.variants ? ' · ' + e.variants[vi].name : '') });
+  const v = e.variants ? e.variants[vi] : null, title = v && v.title ? v.title : e.name;
+  return Object.assign({}, e, { i: i, vi: vi, vkey: vkey, kind: kind, pid: pid, lkey: pid + '@' + day, title: title,
+    label: v ? (v.title || e.name + ' · ' + v.name) : e.name });
 }
 function todaySets(day, e) { const s = sessionFor(day, false); return (s && s.sets[e.lkey]) || []; }
 // Última vez: mismo día de la semana; si no hay, cualquier otro día con ese ejercicio.
@@ -102,16 +112,20 @@ function lastFor(day, e) {
 }
 function reco(day, e) {
   const last = lastFor(day, e), hi = e.range[1];
-  if (!last) return { big: '—', start: null, up: false, last: null, msg: 'Primera vez: apunta el peso que hagas y la app empezará a recomendar.' };
+  if (!last) return { big: '—', start: null, up: false, last: null, msg: e.bw ? 'Primera vez: deja 0 kg si es a peso corporal y apunta las repeticiones.' : 'Primera vez: apunta el peso que hagas y la app empezará a recomendar.' };
   const w = Math.max.apply(null, last.sets.map((s) => s.w)), reps = last.sets.map((s) => s.r);
   const from = last.other ? ' (del ' + last.other.toLowerCase() + ')' : '';
-  const up = last.sets.length >= SETS && reps.every((r) => r >= hi);
-  if (up && e.kind === 'maquina') return { big: fmt(w) + '+', start: w, up: true, last: last, msg: 'Hiciste ' + hi + ' en las ' + SETS + ' series' + from + '. Sube a la siguiente placa.' };
-  if (up) return { big: fmt(w + STEP[e.kind]), start: w + STEP[e.kind], up: true, last: last, msg: 'Hiciste ' + hi + ' en las ' + SETS + ' series' + from + ': +' + fmt(STEP[e.kind]) + ' kg.' };
+  if (e.bw && !w) { const N0 = setsOf(e), up0 = last.sets.length >= N0 && reps.every((r) => r >= hi);
+    return up0 ? { big: 'PC+', start: 0, up: true, last: last, msg: 'Hiciste ' + hi + ' en las ' + N0 + ' series' + from + '. Prueba a añadir algo de peso.' }
+      : { big: 'PC', start: 0, up: false, last: last, msg: 'Peso corporal. Busca 1 rep más (' + reps.join(' · ') + ')' + from + '.' }; }
+  const N = setsOf(e), up = last.sets.length >= N && reps.every((r) => r >= hi);
+  if (up && e.kind === 'maquina') return { big: fmt(w) + '+', start: w, up: true, last: last, msg: 'Hiciste ' + hi + ' en las ' + N + ' series' + from + '. Sube a la siguiente placa.' };
+  if (up) return { big: fmt(w + STEP[e.kind]), start: w + STEP[e.kind], up: true, last: last, msg: 'Hiciste ' + hi + ' en las ' + N + ' series' + from + ': +' + fmt(STEP[e.kind]) + ' kg.' };
   return { big: fmt(w), start: w, up: false, last: last, msg: 'Mismo peso. Busca 1 rep más (' + reps.join(' · ') + ')' + from + '.' };
 }
 function nextOf(e, sets) {
-  const hi = e.range[1], w = Math.max.apply(null, sets.map((s) => s.w)), up = sets.length >= SETS && sets.every((s) => s.r >= hi);
+  const hi = e.range[1], w = Math.max.apply(null, sets.map((s) => s.w)), up = sets.length >= setsOf(e) && sets.every((s) => s.r >= hi);
+  if (e.bw && !w) return { to: up ? 'PC+' : 'PC', up: up };
   if (!up) return { to: fmt(w), up: false };
   return { to: e.kind === 'maquina' ? fmt(w) + '+' : fmt(w + STEP[e.kind]), up: true };
 }
@@ -119,7 +133,7 @@ function nextOf(e, sets) {
 // ---------- Estado ----------
 const wd = new Date().getDay(), todayIdx = wd >= 1 && wd <= 5 ? wd - 1 : -1;
 const S = { screen: 'home', intro: true, day: todayIdx >= 0 ? todayIdx : 0, cur: 0, dw: null, kgText: '', dr: 0,
-  rest: null, menu: false, sel: -1, pys: null, shown: 0 };
+  rest: null, menu: false, sel: -1, pys: null, shown: 0, editLast: false };
 let restTimer = null, introTimer = null, rafNum = null, rafMorph = null;
 
 // ---------- Tema ----------
@@ -144,11 +158,11 @@ const ICON = {
 function homeHTML() {
   const day = ROUTINE[S.day], n = day.ex.length, now = new Date();
   const all = day.ex.map((_, i) => exAt(S.day, i));
-  const doneCount = all.filter((e) => todaySets(S.day, e).length >= SETS).length;
-  const firstPending = all.find((e) => todaySets(S.day, e).length < SETS);
+  const doneCount = all.filter((e) => todaySets(S.day, e).length >= setsOf(e)).length;
+  const firstPending = all.find((e) => todaySets(S.day, e).length < setsOf(e));
   const isToday = S.day === todayIdx;
   const list = all.map((e) => {
-    const r = reco(S.day, e), done = todaySets(S.day, e).length >= SETS;
+    const r = reco(S.day, e), done = todaySets(S.day, e).length >= setsOf(e);
     const right = done ? '<span class="mut" style="font-weight:800">✓ hecho</span>'
       : '<span style="font-weight:800;white-space:nowrap;color:' + (r.up ? 'var(--acc)' : 'var(--ink)') + '">' + esc(r.big) + (r.up ? ' ↑' : '') + '</span>';
     return '<button class="row" data-act="open" data-i="' + e.i + '"><span>' + esc(e.label) + '</span>' + right + '</button>';
@@ -163,7 +177,7 @@ function homeHTML() {
       '<h1 class="h1 ttl"><span class="mask"><span class="t1">' + (isToday ? 'Hoy:' : esc(day.name) + ':') + '</span></span><span class="mask"><span class="t2">' + esc(day.title) + '</span></span></h1>' +
       '<div class="pad f1" style="margin-top:auto;padding-bottom:14px;display:flex;align-items:flex-end;gap:10px">' +
         '<div class="big" style="font-size:128px;line-height:.8">' + n + '</div>' +
-        '<div class="side">ejercicios · ' + n * SETS + ' series<br>' + esc(day.groups) + '</div></div>' +
+        '<div class="side">ejercicios · ' + all.reduce((a, e) => a + setsOf(e), 0) + ' series<br>' + esc(day.groups) + '</div></div>' +
     '</div>' +
     '<div class="f0" style="margin:0 20px;height:2px;background:var(--ink);flex:none"></div>' +
     '<div class="week f0" style="flex:none">' + ROUTINE.map((d, i) =>
@@ -178,26 +192,35 @@ function homeHTML() {
 function exHTML() {
   const day = ROUTINE[S.day], n = day.ex.length, e = exAt(S.day, S.cur), r = reco(S.day, e), sets = todaySets(S.day, e);
   const last = r.last ? r.last.sets : [];
-  const ts = e.name.length > 22 ? 32 : e.name.length > 13 ? 38 : 46;
+  const ts = e.title.length > 22 ? 32 : e.title.length > 13 ? 38 : 46;
   const rows = [];
-  for (let k = 0; k < Math.max(SETS, sets.length); k++) {
+  for (let k = 0; k < Math.max(setsOf(e), sets.length); k++) {
     rows.push('<div class="grid3" style="padding:10px 0;border-top:1px solid var(--ink);font-weight:' + (k === sets.length ? 900 : 500) + '"><span>' + (k + 1) + '</span><span>' +
-      (sets[k] ? fmt(sets[k].w) + ' × ' + sets[k].r : '—') + '</span><span class="mut" style="font-weight:500">' + (last[k] ? fmt(last[k].w) + ' × ' + last[k].r : '—') + '</span></div>');
+      (sets[k] ? wfmt(e, sets[k].w) + ' × ' + sets[k].r : '—') + '</span><span class="mut" style="font-weight:500">' + (last[k] ? wfmt(e, last[k].w) + ' × ' + last[k].r : '—') + '</span></div>');
   }
-  const done = sets.length >= SETS;
+  const done = sets.length >= setsOf(e);
   const nextI = (S.cur + 1) % n;
   return '<section class="scr" id="ex">' +
     '<div class="top"><button class="link" data-act="home">← Inicio</button><span>' + day.name + ' · ' + (S.cur + 1) + ' / ' + n + '</span></div>' +
-    '<h1 class="h1" style="font-size:' + ts + 'px;letter-spacing:-1.5px">' + esc(e.name) + '.</h1>' +
+    '<h1 class="h1" style="font-size:' + ts + 'px;letter-spacing:-1.5px">' + esc(e.title) + '.</h1>' +
     (e.variants ? '<div class="seg">' + e.variants.map((v, vi) => '<button class="' + (vi === e.vi ? 'on' : '') + '" data-act="variant" data-i="' + vi + '">' + esc(v.name) + '</button>').join('') + '</div>' : '') +
     (r.start == null
       ? '<div class="pad" style="padding-top:18px;display:flex;align-items:flex-end;gap:10px"><div class="big" style="font-size:72px;letter-spacing:-2px;margin-left:-3px">1ª vez</div><div class="side">' + e.range[0] + '–' + e.range[1] + ' reps</div></div>'
       : '<div class="pad" style="padding-top:10px;display:flex;align-items:flex-end;gap:10px"><div class="big" style="font-size:120px">' + esc(r.big) + '</div>' +
-      '<div class="side">kg hoy<br>' + e.range[0] + '–' + e.range[1] + ' reps</div></div>') +
+      '<div class="side">' + (e.bw && !r.start ? 'peso corporal' : 'kg hoy') + '<br>' + e.range[0] + '–' + e.range[1] + ' reps</div></div>') +
     '<div class="pad mut" style="padding-top:12px;font-size:13px;font-weight:500">' + esc(r.msg) + '</div>' +
     '<div class="rule" style="margin:14px 20px 0;font-size:15px;font-weight:500"><div class="grid3 label" style="padding:8px 0"><span>SERIE</span><span>HOY</span><span>' + (r.last ? 'ÚLTIMA · ' + shortDate(r.last.date).toUpperCase() : 'ÚLTIMA') + '</span></div>' + rows.join('') + '<div class="rule"></div></div>' +
-    (sets.length ? '<div class="pad" style="display:flex;justify-content:flex-end"><button class="link mut" data-act="undo">Deshacer última serie</button></div>' : '<div style="height:14px"></div>') +
-    '<div class="pad" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' +
+    ((r.last && !S.editLast) || sets.length ? '<div class="pad" style="display:flex;justify-content:space-between">' +
+      (r.last && !S.editLast ? '<button class="link mut" data-act="editLast">Editar última sesión</button>' : '<span></span>') +
+      (sets.length ? '<button class="link mut" data-act="undo">Deshacer última serie</button>' : '') + '</div>' : '<div style="height:14px"></div>') +
+    (S.editLast && r.last ? editLastHTML(r.last) : stepHTML()) +
+    '<div class="pad" style="margin-top:auto;padding-top:16px;padding-bottom:16px;display:flex;justify-content:flex-end"><button class="accbtn" data-act="pick">' + ICON.swap + 'Elegir otro ejercicio</button></div>' +
+    '<button class="foot" data-act="save"><b>' + (done ? 'Siguiente ejercicio →' : 'Guardar serie ' + (sets.length + 1) + ' →') + '</b><span>Después: ' + esc(exAt(S.day, nextI).label) + '</span></button>' +
+  '</section>';
+}
+
+function stepHTML() {
+  return '<div class="pad" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' +
       '<div style="display:flex;flex-direction:column;gap:4px"><span class="label">KG</span><div class="step">' +
         '<button data-act="kgm" aria-label="Menos peso">−</button>' +
         '<input id="kg" inputmode="decimal" enterkeyhint="done" autocomplete="off" placeholder="kg" aria-label="Peso en kg" value="' + esc(S.kgText) + '">' +
@@ -205,10 +228,15 @@ function exHTML() {
       '<div style="display:flex;flex-direction:column;gap:4px"><span class="label">REPS</span><div class="step">' +
         '<button data-act="repm" aria-label="Menos repeticiones">−</button><span class="val" id="reps">' + S.dr + '</span>' +
         '<button data-act="repp" aria-label="Más repeticiones">+</button></div></div>' +
-    '</div>' +
-    '<div class="pad" style="margin-top:auto;padding-top:16px;padding-bottom:16px;display:flex;justify-content:flex-end"><button class="accbtn" data-act="pick">' + ICON.swap + 'Elegir otro ejercicio</button></div>' +
-    '<button class="foot" data-act="save"><b>' + (done ? 'Siguiente ejercicio →' : 'Guardar serie ' + (sets.length + 1) + ' →') + '</b><span>Después: ' + esc(exAt(S.day, nextI).label) + '</span></button>' +
-  '</section>';
+    '</div>';
+}
+function editLastHTML(last) {
+  return '<div class="pad"><div class="label" style="padding-bottom:8px">EDITAR · ' + shortDate(last.date).toUpperCase() + (last.other ? ' · ' + last.other.toUpperCase() : '') + '</div>' +
+    last.sets.map((q, k) => '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--ink)"><span style="width:22px;font-weight:800">' + (k + 1) + '</span>' +
+      '<div class="step" style="flex:1;height:44px"><input class="ekg" data-k="' + k + '" inputmode="decimal" aria-label="Kg serie ' + (k + 1) + '" value="' + fmt(q.w) + '" style="height:40px"></div><span class="mut">kg ×</span>' +
+      '<div class="step" style="width:76px;height:44px"><input class="erp" data-k="' + k + '" inputmode="numeric" aria-label="Reps serie ' + (k + 1) + '" value="' + q.r + '" style="height:40px"></div></div>').join('') +
+    '<div style="display:flex;gap:10px;padding-top:12px;border-top:2px solid var(--ink)"><button class="ghost" style="flex:1;height:44px" data-act="cancelLast">Cancelar</button>' +
+    '<button class="accbtn" style="flex:1;justify-content:center" data-act="saveLast">Guardar cambios</button></div></div>';
 }
 
 function restHTML() {
@@ -223,7 +251,7 @@ function restHTML() {
       '<button style="height:56px;border:none;border-right:1px solid var(--ink);background:none;font-size:16px;font-weight:800" data-act="restm">−15 s</button>' +
       '<button style="height:56px;border:none;background:none;font-size:16px;font-weight:800" data-act="restp">+15 s</button></div>' +
     '<div class="pad" style="margin-top:28px"><div class="label" style="margin-bottom:6px">SIGUIENTE</div><div style="font-size:28px;font-weight:900;letter-spacing:-1px">' +
-      esc(S.dw != null ? fmt(S.dw) + ' kg' : '—') + ' × ' + e.range[0] + '–' + e.range[1] + '</div><div class="mut" style="font-size:13px;font-weight:500;margin-top:4px">' + esc(e.label) + '</div></div>' +
+      esc(S.dw != null ? (e.bw && !S.dw ? 'Peso corporal' : fmt(S.dw) + ' kg') : '—') + ' × ' + e.range[0] + '–' + e.range[1] + '</div><div class="mut" style="font-size:13px;font-weight:500;margin-top:4px">' + esc(e.label) + '</div></div>' +
     '<button class="foot" data-act="skip"><b>Saltar descanso →</b><span>Al llegar a 0 vuelves solo al ejercicio</span></button>' +
   '</section>';
 }
@@ -232,10 +260,10 @@ function pickHTML() {
   const day = ROUTINE[S.day];
   const list = day.ex.map((_, i) => {
     const e = exAt(S.day, i), c = todaySets(S.day, e).length, r = reco(S.day, e);
-    const tag = i === S.cur ? 'AHORA' : c >= SETS ? 'HECHO' : '→';
-    const st = i === S.cur ? 'background:var(--acc);color:var(--on)' : c >= SETS ? 'background:var(--ink);color:var(--bg)' : '';
+    const N = setsOf(e), tag = i === S.cur ? 'AHORA' : c >= N ? 'HECHO' : '→';
+    const st = i === S.cur ? 'background:var(--acc);color:var(--on)' : c >= N ? 'background:var(--ink);color:var(--bg)' : '';
     return '<button data-act="open" data-i="' + i + '" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:62px;padding:0;border:none;border-bottom:1px solid var(--ink);background:none;text-align:left">' +
-      '<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;font-weight:800">' + esc(e.label) + '</span><span class="mut" style="font-size:12px;font-weight:500">' + c + ' de ' + SETS + ' · ' + esc(r.big) + ' kg</span></span>' +
+      '<span style="display:flex;flex-direction:column;gap:2px"><span style="font-size:17px;font-weight:800">' + esc(e.label) + '</span><span class="mut" style="font-size:12px;font-weight:500">' + c + ' de ' + N + ' · ' + esc(r.big) + (/^PC|^—/.test(r.big) ? '' : ' kg') + '</span></span>' +
       '<span class="tag" style="' + st + '">' + tag + '</span></button>';
   }).join('');
   return '<section class="scr" id="pick">' +
@@ -253,9 +281,9 @@ function endHTML() {
   day.ex.forEach((_, i) => {
     const e = exAt(S.day, i), lg = todaySets(S.day, e);
     sets += lg.length; lg.forEach((q) => { vol += q.w * q.r; });
-    if (lg.length >= SETS) { const nx = nextOf(e, lg); if (nx.up) ups++;
+    if (lg.length >= setsOf(e)) { const nx = nextOf(e, lg); if (nx.up) ups++;
       rows.push('<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--ink)"><span>' + esc(e.label) + '</span><span style="white-space:nowrap">' +
-        fmt(Math.max.apply(null, lg.map((q) => q.w))) + ' → <b style="color:' + (nx.up ? 'var(--acc)' : 'var(--ink)') + '">' + nx.to + '</b></span></div>'); }
+        wfmt(e, Math.max.apply(null, lg.map((q) => q.w))) + ' → <b style="color:' + (nx.up ? 'var(--acc)' : 'var(--ink)') + '">' + nx.to + '</b></span></div>'); }
   });
   return '<section class="scr" id="end">' +
     '<div class="top"><span>' + day.name + '</span><span>Resumen</span></div>' +
@@ -265,7 +293,7 @@ function endHTML() {
       '<div style="padding:12px 0;border-right:1px solid var(--ink);display:flex;flex-direction:column;gap:2px"><span class="label">SERIES</span><span style="font-size:28px;font-weight:900">' + sets + '</span></div>' +
       '<div style="padding:12px 0 12px 14px;display:flex;flex-direction:column;gap:2px"><span class="label">VOLUMEN</span><span style="font-size:28px;font-weight:900">' + Math.round(vol).toLocaleString('es-ES') + ' kg</span></div></div>' +
     '<div style="margin:20px 20px 0;font-size:15px;font-weight:500"><div class="label" style="display:flex;justify-content:space-between;padding-bottom:8px"><span>PRÓXIMA SEMANA</span><span>KG</span></div>' +
-      (rows.length ? rows.join('') : '<div class="mut" style="padding:10px 0;border-top:1px solid var(--ink);font-size:13px">Aparecen aquí los ejercicios con ' + SETS + ' series hechas.</div>') + '<div class="rule"></div></div>' +
+      (rows.length ? rows.join('') : '<div class="mut" style="padding:10px 0;border-top:1px solid var(--ink);font-size:13px">Aparecen aquí los ejercicios con todas sus series hechas.</div>') + '<div class="rule"></div></div>' +
     '<div style="height:16px;flex:none"></div>' +
     '<button class="foot" data-act="home"><b>Volver al inicio →</b><span>Todo queda guardado en este iPhone</span></button>' +
   '</section>';
@@ -278,7 +306,8 @@ function progCatalog() {
     const vs = e.variants ? e.variants.map((v, vi) => vi) : [0];
     vs.forEach((vi) => {
       const pid = slug(e.name) + (e.variants ? '~' + slug(e.variants[vi].name) : '');
-      if (!map.has(pid)) map.set(pid, { pid: pid, g: e.g, name: e.name, short: e.name + (e.variants ? ' · ' + e.variants[vi].name : '') });
+      const v = e.variants ? e.variants[vi] : null;
+      if (!map.has(pid)) map.set(pid, { pid: pid, g: e.g, name: e.name, short: v ? (v.title || e.name + ' · ' + v.name) : e.name });
     });
   }));
   return GROUP_ORDER.map((g) => ({ name: g, ex: Array.from(map.values()).filter((x) => x.g === g) }));
@@ -416,15 +445,15 @@ function go(screen) {
 }
 function openEx(i) {
   const e = exAt(S.day, i), r = reco(S.day, e), sets = todaySets(S.day, e);
-  S.cur = i;
-  const w = sets.length ? sets[sets.length - 1].w : r.start;
+  S.cur = i; S.editLast = false;
+  let w = sets.length ? sets[sets.length - 1].w : r.start; if (w == null && e.bw) w = 0;
   S.dw = w; S.kgText = w != null ? fmt(w) : '';
   S.dr = sets.length ? sets[sets.length - 1].r : e.range[0];
   go('ex');
 }
 function nextPending(from) {
   const n = ROUTINE[S.day].ex.length;
-  for (let k = 1; k <= n; k++) { const j = (from + k) % n; if (todaySets(S.day, exAt(S.day, j)).length < SETS) return j; }
+  for (let k = 1; k <= n; k++) { const j = (from + k) % n; { const x = exAt(S.day, j); if (todaySets(S.day, x).length < setsOf(x)) return j; } }
   return -1;
 }
 function toast(msg) {
@@ -468,15 +497,15 @@ const A = {
     s.sets[e.lkey].pop(); if (!s.sets[e.lkey].length) delete s.sets[e.lkey]; persist(); openEx(S.cur); },
   save() {
     const e = exAt(S.day, S.cur), had = todaySets(S.day, e).length;
-    if (had >= SETS) { const j = nextPending(S.cur); if (j < 0) go('end'); else openEx(j); return; }
-    if (!(S.dw > 0)) { toast('Pon el peso que has movido'); const k = $('#kg'); if (k) k.focus(); return; }
+    if (had >= setsOf(e)) { const j = nextPending(S.cur); if (j < 0) go('end'); else openEx(j); return; }
+    if (!(S.dw > 0 || (e.bw && S.dw === 0))) { toast('Pon el peso que has movido'); const k = $('#kg'); if (k) k.focus(); return; }
     const s = sessionFor(S.day, true); (s.sets[e.lkey] = s.sets[e.lkey] || []).push({ w: S.dw, r: S.dr }); persist();
-    if (had + 1 >= SETS) {
+    if (had + 1 >= setsOf(e)) {
       const j = nextPending(S.cur);
       if (j < 0) { go('end'); return; }
       const total = restFor(e.range[0]);
       const ne = exAt(S.day, j), nr = reco(S.day, ne);
-      S.cur = j; S.dw = nr.start; S.kgText = nr.start != null ? fmt(nr.start) : ''; S.dr = ne.range[0];
+      S.cur = j; S.dw = nr.start != null ? nr.start : (ne.bw ? 0 : null); S.kgText = S.dw != null ? fmt(S.dw) : ''; S.dr = ne.range[0];
       startRest(total, had + 1, e.label); return;
     }
     startRest(restFor(e.range[0]), had + 1, e.label);
@@ -484,6 +513,19 @@ const A = {
   restm() { if (!S.rest) return; S.rest.end = Math.max(Date.now() + 1000, S.rest.end - 15000); tickRest(); },
   restp() { if (!S.rest) return; S.rest.end += 15000; S.rest.total = Math.max(S.rest.total, Math.ceil((S.rest.end - Date.now()) / 1000)); tickRest(); },
   skip() { S.rest = null; go('ex'); },
+  editLast() { S.editLast = true; render(false); },
+  cancelLast() { S.editLast = false; render(false); },
+  saveLast() {
+    const e = exAt(S.day, S.cur), r = reco(S.day, e); if (!r.last) return;
+    const kgs = document.querySelectorAll('.ekg'), rps = document.querySelectorAll('.erp'); let bad = false;
+    const upd = r.last.sets.map((q, k) => { const w = parseKg(kgs[k].value), rp = parseInt(rps[k].value, 10);
+      if (!(w > 0 || (e.bw && w === 0)) || !(rp > 0)) bad = true; return { w: w, r: rp }; });
+    if (bad) { toast('Revisa los números: peso y reps tienen que ser mayores que 0'); return; }
+    upd.forEach((u, k) => { r.last.sets[k].w = u.w; r.last.sets[k].r = u.r; }); persist();
+    const keep = todaySets(S.day, e).length > 0; S.editLast = false;
+    if (!keep) { const nr = reco(S.day, e); S.dw = nr.start; S.kgText = nr.start != null ? fmt(nr.start) : ''; }
+    render(false); toast('Última sesión corregida');
+  },
   menu() {
     const wrap = $('#gwrap'), btn = wrap.querySelector('button'), open = !S.menu; S.menu = open;
     btn.setAttribute('aria-expanded', String(open)); $('#chev').style.transform = open ? 'rotate(180deg)' : 'none';
