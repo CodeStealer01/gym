@@ -17,7 +17,8 @@ const ROUTINE = [
     { name: 'Crunch', g: 'Abdomen', range: [10, 15], variants: [
       { name: 'Polea', title: 'Crunch en polea', kind: 'maquina' }, { name: 'Máquina', title: 'Crunch en máquina', kind: 'maquina' }] }] },
   { k: 'M', name: 'Martes', title: 'Espalda.', groups: 'Espalda · Bíceps · Braquial', ex: [
-    { name: 'Remo con mancuernas en banco', g: 'Espalda', range: [6, 10], kind: 'mancuerna' },
+    { name: 'Remo inclinado', g: 'Espalda', range: [6, 10], variants: [
+      { name: 'Barra', title: 'Remo con barra', kind: 'barra' }, { name: 'Smith', title: 'Remo en Smith', kind: 'barra' }, { name: 'Mancuernas', title: 'Remo con mancuernas', kind: 'mancuerna' }] },
     { name: 'Jalón agarre largo', g: 'Espalda', range: [8, 12], kind: 'maquina' },
     { name: 'Jalón agarre corto', g: 'Espalda', range: [8, 12], kind: 'maquina' },
     { name: 'Remo sentado unilateral', g: 'Espalda', range: [8, 12], kind: 'maquina' },
@@ -78,10 +79,18 @@ function persist() { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } c
 // Ejercicios renombrados: pasa su historial al nombre nuevo
 (function migrate() {
   const MAP = { 'extension-unilateral-sobre-cabeza': 'extension-sobre-cabeza-a-dos-brazos' }; let ch = false;
-  const KEYMAP = { 'curl-de-biceps-sentado@1': 'barra-z-o-curl~curl-sentado@1' }; // curl del martes
+  const KEYMAP = { 'curl-de-biceps-sentado@1': 'barra-z-o-curl~curl-sentado@1', // curl del martes
+    'remo-con-mancuernas-en-banco@1': 'remo-inclinado~mancuernas@1' };
   db.sessions.forEach((s) => { Object.keys(s.sets).forEach((k) => { const p = k.split('@'); const nk = KEYMAP[k] || (MAP[p[0]] ? MAP[p[0]] + '@' + p[1] : null); if (nk) {
     s.sets[nk] = (s.sets[nk] || []).concat(s.sets[k]); delete s.sets[k]; ch = true; } }); });
   if (MAP[db.pid]) { db.pid = MAP[db.pid]; ch = true; }
+  // Corrección puntual: curl bayesian del jueves 3 dic
+  db.fixes = db.fixes || {};
+  if (!db.fixes['2026-12-03-bayesian']) {
+    const fs = db.sessions.find((x) => x.date === '2026-12-03' && x.day === 3);
+    if (fs && fs.sets['curl-bayesian@3']) fs.sets['curl-bayesian@3'] = [{ w: 11.3, r: 9 }, { w: 11.3, r: 9 }, { w: 11.3, r: 8 }];
+    db.fixes['2026-12-03-bayesian'] = true; ch = true;
+  }
   if (ch) persist();
 })();
 
@@ -133,7 +142,7 @@ function nextOf(e, sets) {
 // ---------- Estado ----------
 const wd = new Date().getDay(), todayIdx = wd >= 1 && wd <= 5 ? wd - 1 : -1;
 const S = { screen: 'home', intro: true, day: todayIdx >= 0 ? todayIdx : 0, cur: 0, dw: null, kgText: '', dr: 0,
-  rest: null, menu: false, sel: -1, pys: null, shown: 0, editLast: false };
+  rest: null, menu: false, sel: -1, pys: null, shown: 0, editLast: false, editToday: false };
 let restTimer = null, introTimer = null, rafNum = null, rafMorph = null;
 
 // ---------- Tema ----------
@@ -210,10 +219,12 @@ function exHTML() {
       '<div class="side">' + (e.bw && !r.start ? 'peso corporal' : 'kg hoy') + '<br>' + e.range[0] + '–' + e.range[1] + ' reps</div></div>') +
     '<div class="pad mut" style="padding-top:12px;font-size:13px;font-weight:500">' + esc(r.msg) + '</div>' +
     '<div class="rule" style="margin:14px 20px 0;font-size:15px;font-weight:500"><div class="grid3 label" style="padding:8px 0"><span>SERIE</span><span>HOY</span><span>' + (r.last ? 'ÚLTIMA · ' + shortDate(r.last.date).toUpperCase() : 'ÚLTIMA') + '</span></div>' + rows.join('') + '<div class="rule"></div></div>' +
-    ((r.last && !S.editLast) || sets.length ? '<div class="pad" style="display:flex;justify-content:space-between">' +
-      (r.last && !S.editLast ? '<button class="link mut" data-act="editLast">Editar última sesión</button>' : '<span></span>') +
-      (sets.length ? '<button class="link mut" data-act="undo">Deshacer última serie</button>' : '') + '</div>' : '<div style="height:14px"></div>') +
-    (S.editLast && r.last ? editLastHTML(r.last) : stepHTML()) +
+    (!S.editLast && !S.editToday && (r.last || sets.length) ? '<div class="pad" style="display:flex;flex-wrap:wrap;column-gap:16px">' +
+      (sets.length ? '<button class="link mut" data-act="editToday">Editar series de hoy</button>' : '') +
+      (r.last ? '<button class="link mut" data-act="editLast">Editar última sesión</button>' : '') +
+      (sets.length ? '<button class="link mut" data-act="undo" style="margin-left:auto">Deshacer</button>' : '') + '</div>' : '<div style="height:14px"></div>') +
+    (S.editLast && r.last ? editSetsHTML('EDITAR · ' + shortDate(r.last.date).toUpperCase() + (r.last.other ? ' · ' + r.last.other.toUpperCase() : ''), r.last.sets, 'saveLast')
+      : S.editToday && sets.length ? editSetsHTML('EDITAR SERIES DE HOY', sets, 'saveToday') : stepHTML()) +
     '<div class="pad" style="margin-top:auto;padding-top:16px;padding-bottom:16px;display:flex;justify-content:flex-end"><button class="accbtn" data-act="pick">' + ICON.swap + 'Elegir otro ejercicio</button></div>' +
     '<button class="foot" data-act="save"><b>' + (done ? 'Siguiente ejercicio →' : 'Guardar serie ' + (sets.length + 1) + ' →') + '</b><span>Después: ' + esc(exAt(S.day, nextI).label) + '</span></button>' +
   '</section>';
@@ -230,13 +241,13 @@ function stepHTML() {
         '<button data-act="repp" aria-label="Más repeticiones">+</button></div></div>' +
     '</div>';
 }
-function editLastHTML(last) {
-  return '<div class="pad"><div class="label" style="padding-bottom:8px">EDITAR · ' + shortDate(last.date).toUpperCase() + (last.other ? ' · ' + last.other.toUpperCase() : '') + '</div>' +
-    last.sets.map((q, k) => '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--ink)"><span style="width:22px;font-weight:800">' + (k + 1) + '</span>' +
+function editSetsHTML(title, list, saveAct) {
+  return '<div class="pad"><div class="label" style="padding-bottom:8px">' + esc(title) + '</div>' +
+    list.map((q, k) => '<div style="display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--ink)"><span style="width:22px;font-weight:800">' + (k + 1) + '</span>' +
       '<div class="step" style="flex:1;height:44px"><input class="ekg" data-k="' + k + '" inputmode="decimal" aria-label="Kg serie ' + (k + 1) + '" value="' + fmt(q.w) + '" style="height:40px"></div><span class="mut">kg ×</span>' +
       '<div class="step" style="width:76px;height:44px"><input class="erp" data-k="' + k + '" inputmode="numeric" aria-label="Reps serie ' + (k + 1) + '" value="' + q.r + '" style="height:40px"></div></div>').join('') +
     '<div style="display:flex;gap:10px;padding-top:12px;border-top:2px solid var(--ink)"><button class="ghost" style="flex:1;height:44px" data-act="cancelLast">Cancelar</button>' +
-    '<button class="accbtn" style="flex:1;justify-content:center" data-act="saveLast">Guardar cambios</button></div></div>';
+    '<button class="accbtn" style="flex:1;justify-content:center" data-act="' + saveAct + '">Guardar cambios</button></div></div>';
 }
 
 function restHTML() {
@@ -445,7 +456,7 @@ function go(screen) {
 }
 function openEx(i) {
   const e = exAt(S.day, i), r = reco(S.day, e), sets = todaySets(S.day, e);
-  S.cur = i; S.editLast = false;
+  S.cur = i; S.editLast = false; S.editToday = false;
   let w = sets.length ? sets[sets.length - 1].w : r.start; if (w == null && e.bw) w = 0;
   S.dw = w; S.kgText = w != null ? fmt(w) : '';
   S.dr = sets.length ? sets[sets.length - 1].r : e.range[0];
@@ -513,15 +524,18 @@ const A = {
   restm() { if (!S.rest) return; S.rest.end = Math.max(Date.now() + 1000, S.rest.end - 15000); tickRest(); },
   restp() { if (!S.rest) return; S.rest.end += 15000; S.rest.total = Math.max(S.rest.total, Math.ceil((S.rest.end - Date.now()) / 1000)); tickRest(); },
   skip() { S.rest = null; go('ex'); },
-  editLast() { S.editLast = true; render(false); },
-  cancelLast() { S.editLast = false; render(false); },
+  editLast() { S.editLast = true; S.editToday = false; render(false); },
+  editToday() { S.editToday = true; S.editLast = false; render(false); },
+  cancelLast() { S.editLast = false; S.editToday = false; render(false); },
+  saveToday() {
+    const e = exAt(S.day, S.cur), list = todaySets(S.day, e); if (!list.length) return;
+    if (!applyEdits(e, list)) return;
+    const lastSet = list[list.length - 1]; S.dw = lastSet.w; S.kgText = fmt(lastSet.w); S.dr = lastSet.r;
+    S.editToday = false; render(false); toast('Series de hoy corregidas');
+  },
   saveLast() {
     const e = exAt(S.day, S.cur), r = reco(S.day, e); if (!r.last) return;
-    const kgs = document.querySelectorAll('.ekg'), rps = document.querySelectorAll('.erp'); let bad = false;
-    const upd = r.last.sets.map((q, k) => { const w = parseKg(kgs[k].value), rp = parseInt(rps[k].value, 10);
-      if (!(w > 0 || (e.bw && w === 0)) || !(rp > 0)) bad = true; return { w: w, r: rp }; });
-    if (bad) { toast('Revisa los números: peso y reps tienen que ser mayores que 0'); return; }
-    upd.forEach((u, k) => { r.last.sets[k].w = u.w; r.last.sets[k].r = u.r; }); persist();
+    if (!applyEdits(e, r.last.sets)) return;
     const keep = todaySets(S.day, e).length > 0; S.editLast = false;
     if (!keep) { const nr = reco(S.day, e); S.dw = nr.start; S.kgText = nr.start != null ? fmt(nr.start) : ''; }
     render(false); toast('Última sesión corregida');
@@ -548,6 +562,13 @@ const A = {
   },
   import() { $('#importFile').click(); }
 };
+function applyEdits(e, list) { // lee el editor y guarda; false si hay números mal
+  const kgs = document.querySelectorAll('.ekg'), rps = document.querySelectorAll('.erp'); let bad = false;
+  const upd = list.map((q, k) => { const w = parseKg(kgs[k].value), rp = parseInt(rps[k].value, 10);
+    if (!(w > 0 || (e.bw && w === 0)) || !(rp > 0)) bad = true; return { w: w, r: rp }; });
+  if (bad) { toast('Revisa los números: peso y reps tienen que ser mayores que 0'); return false; }
+  upd.forEach((u, k) => { list[k].w = u.w; list[k].r = u.r; }); persist(); return true;
+}
 function swapProg() { // rehace la parte de abajo sin reiniciar la pantalla, y deforma la curva
   const grp = CATALOG[db.group], ex = progEx(), ts = ex.short.length > 13 ? 38 : 46;
   const name = $('#pname'); name.textContent = ex.short + '.'; name.style.fontSize = ts + 'px';
