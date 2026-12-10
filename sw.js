@@ -1,5 +1,5 @@
 // Cambia VERSION cada vez que subas cambios para que el iPhone coja la nueva versión.
-const VERSION = 'gym-v6';
+const VERSION = 'gym-v7';
 const SHELL = ['./', 'index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {

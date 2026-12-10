@@ -91,6 +91,14 @@ function persist() { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } c
     if (fs && fs.sets['curl-bayesian@3']) fs.sets['curl-bayesian@3'] = [{ w: 11.3, r: 9 }, { w: 11.3, r: 9 }, { w: 11.3, r: 8 }];
     db.fixes['2026-12-03-bayesian'] = true; ch = true;
   }
+  db.notes = db.notes || {}; db.over = db.over || {};
+  if (!db.fixes['notas-v1']) {
+    const N0 = { 'extension-triceps-sobre-cabeza-cuerda': 'Polea en el 8', 'curl-bayesian': 'Polea en el 7',
+      'crunch~polea': 'Técnica estricta: cadera quieta, solo se dobla la columna' };
+    for (const k in N0) if (!db.notes[k]) db.notes[k] = N0[k];
+    db.over['crunch~polea'] = { w: 27, since: '2026-12-10', msg: 'Reinicio con buena técnica: empieza en 27 kg.' };
+    db.fixes['notas-v1'] = true; ch = true;
+  }
   if (ch) persist();
 })();
 
@@ -120,7 +128,8 @@ function lastFor(day, e) {
   return null;
 }
 function reco(day, e) {
-  const last = lastFor(day, e), hi = e.range[1];
+  const last = lastFor(day, e), hi = e.range[1], ov = db.over && db.over[e.pid];
+  if (ov && (!last || last.date <= ov.since)) return { big: fmt(ov.w), start: ov.w, up: false, last: last, msg: ov.msg };
   if (!last) return { big: '—', start: null, up: false, last: null, msg: e.bw ? 'Primera vez: deja 0 kg si es a peso corporal y apunta las repeticiones.' : 'Primera vez: apunta el peso que hagas y la app empezará a recomendar.' };
   const w = Math.max.apply(null, last.sets.map((s) => s.w)), reps = last.sets.map((s) => s.r);
   const from = last.other ? ' (del ' + last.other.toLowerCase() + ')' : '';
@@ -211,13 +220,13 @@ function exHTML() {
   const nextI = (S.cur + 1) % n;
   return '<section class="scr" id="ex">' +
     '<div class="top"><button class="link" data-act="home">← Inicio</button><span>' + day.name + ' · ' + (S.cur + 1) + ' / ' + n + '</span></div>' +
-    '<h1 class="h1" style="font-size:' + ts + 'px;letter-spacing:-1.5px">' + esc(e.title) + '.</h1>' +
+    '<h1 class="h1" style="font-size:' + ts + 'px;letter-spacing:-1.5px">' + esc(e.title) + '.</h1>' + noteHTML(e) +
     (e.variants ? '<div class="seg">' + e.variants.map((v, vi) => '<button class="' + (vi === e.vi ? 'on' : '') + '" data-act="variant" data-i="' + vi + '">' + esc(v.name) + '</button>').join('') + '</div>' : '') +
     (r.start == null
       ? '<div class="pad" style="padding-top:18px;display:flex;align-items:flex-end;gap:10px"><div class="big" style="font-size:72px;letter-spacing:-2px;margin-left:-3px">1ª vez</div><div class="side">' + e.range[0] + '–' + e.range[1] + ' reps</div></div>'
       : '<div class="pad" style="padding-top:10px;display:flex;align-items:flex-end;gap:10px"><div class="big" style="font-size:120px">' + esc(r.big) + '</div>' +
       '<div class="side">' + (e.bw && !r.start ? 'peso corporal' : 'kg hoy') + '<br>' + e.range[0] + '–' + e.range[1] + ' reps</div></div>') +
-    '<div class="pad mut" style="padding-top:12px;font-size:13px;font-weight:500">' + esc(r.msg) + '</div>' +
+    '<div class="pad mut" style="padding-top:' + (/,/.test(r.big) ? 30 : 12) + 'px;font-size:13px;font-weight:500">' + esc(r.msg) + '</div>' +
     '<div class="rule" style="margin:14px 20px 0;font-size:15px;font-weight:500"><div class="grid3 label" style="padding:8px 0"><span>SERIE</span><span>HOY</span><span>' + (r.last ? 'ÚLTIMA · ' + shortDate(r.last.date).toUpperCase() : 'ÚLTIMA') + '</span></div>' + rows.join('') + '<div class="rule"></div></div>' +
     (!S.editLast && !S.editToday && (r.last || sets.length) ? '<div class="pad" style="display:flex;flex-wrap:wrap;column-gap:16px">' +
       (sets.length ? '<button class="link mut" data-act="editToday">Editar series de hoy</button>' : '') +
@@ -230,6 +239,14 @@ function exHTML() {
   '</section>';
 }
 
+function noteHTML(e) {
+  const t = (db.notes && db.notes[e.pid]) || '';
+  if (S.editNote) return '<div class="pad" style="padding-top:6px;display:flex;gap:8px;align-items:center"><div class="step" style="flex:1;height:40px">' +
+    '<input id="note" maxlength="80" enterkeyhint="done" autocomplete="off" placeholder="Ej.: polea en el 8, asiento en 4" aria-label="Nota del ejercicio" value="' + esc(t) + '" style="height:36px;font-size:15px;font-weight:600;text-align:left;padding:0 10px"></div>' +
+    '<button class="link mut" data-act="noteCancel">Cancelar</button><button class="link" style="color:var(--acc)" data-act="noteSave">Guardar</button></div>';
+  return '<div class="pad" style="padding-top:4px"><button class="link ' + (t ? '' : 'mut') + '" data-act="noteEdit" style="font-size:14px;font-weight:' + (t ? 700 : 500) + ';text-align:left;' + (t ? 'color:var(--acc)' : '') + '">' +
+    (t ? '✎ ' + esc(t) : '+ Añadir nota') + '</button></div>';
+}
 function stepHTML() {
   return '<div class="pad" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">' +
       '<div style="display:flex;flex-direction:column;gap:4px"><span class="label">KG</span><div class="step">' +
@@ -456,7 +473,7 @@ function go(screen) {
 }
 function openEx(i) {
   const e = exAt(S.day, i), r = reco(S.day, e), sets = todaySets(S.day, e);
-  S.cur = i; S.editLast = false; S.editToday = false;
+  S.cur = i; S.editLast = false; S.editToday = false; S.editNote = false;
   let w = sets.length ? sets[sets.length - 1].w : r.start; if (w == null && e.bw) w = 0;
   S.dw = w; S.kgText = w != null ? fmt(w) : '';
   S.dr = sets.length ? sets[sets.length - 1].r : e.range[0];
@@ -524,6 +541,13 @@ const A = {
   restm() { if (!S.rest) return; S.rest.end = Math.max(Date.now() + 1000, S.rest.end - 15000); tickRest(); },
   restp() { if (!S.rest) return; S.rest.end += 15000; S.rest.total = Math.max(S.rest.total, Math.ceil((S.rest.end - Date.now()) / 1000)); tickRest(); },
   skip() { S.rest = null; go('ex'); },
+  noteEdit() { S.editNote = true; render(false); const n = $('#note'); if (n) { n.focus(); n.setSelectionRange(n.value.length, n.value.length); } },
+  noteCancel() { S.editNote = false; render(false); },
+  noteSave() {
+    const e = exAt(S.day, S.cur), v = ($('#note').value || '').trim().slice(0, 80);
+    if (v) db.notes[e.pid] = v; else delete db.notes[e.pid];
+    persist(); S.editNote = false; render(false); toast(v ? 'Nota guardada' : 'Nota borrada');
+  },
   editLast() { S.editLast = true; S.editToday = false; render(false); },
   editToday() { S.editToday = true; S.editLast = false; render(false); },
   cancelLast() { S.editLast = false; S.editToday = false; render(false); },
@@ -589,7 +613,7 @@ document.addEventListener('input', (ev) => {
 });
 document.addEventListener('focusin', (ev) => { if (ev.target.id === 'kg') setTimeout(() => { try { ev.target.select(); } catch (e) {} }, 0); });
 document.addEventListener('focusout', (ev) => { if (ev.target.id === 'kg') { S.kgText = S.dw != null ? fmt(S.dw) : ''; ev.target.value = S.kgText; } });
-document.addEventListener('keydown', (ev) => { if (ev.target.id === 'kg' && ev.key === 'Enter') ev.target.blur(); });
+document.addEventListener('keydown', (ev) => { if (ev.target.id === 'kg' && ev.key === 'Enter') ev.target.blur(); if (ev.target.id === 'note' && ev.key === 'Enter') A.noteSave(); });
 document.addEventListener('change', (ev) => {
   if (ev.target.id !== 'importFile' || !ev.target.files[0]) return;
   const rd = new FileReader();
