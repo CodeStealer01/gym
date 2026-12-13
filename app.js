@@ -23,7 +23,8 @@ const ROUTINE = [
     { name: 'Jalón agarre corto', g: 'Espalda', range: [8, 12], kind: 'maquina' },
     { name: 'Remo sentado unilateral', g: 'Espalda', range: [8, 12], kind: 'maquina' },
     { name: 'Barra Z o curl', g: 'Bíceps', range: [8, 12], variants: [
-      { name: 'Barra Z', title: 'Barra Z agarre prono', kind: 'barra' }, { name: 'Curl sentado', title: 'Curl de bíceps sentado', kind: 'mancuerna' }] }] },
+      { name: 'Barra Z', title: 'Barra Z agarre prono', kind: 'barra' }, { name: 'Curl sentado', title: 'Curl de bíceps sentado', kind: 'mancuerna' }] },
+    { name: 'Encogimientos con mancuernas', g: 'Espalda', range: [10, 15], kind: 'mancuerna' }] },
   { k: 'X', name: 'Miércoles', title: 'Pierna.', groups: 'Cuádriceps · Femoral · Glúteo', ex: [
     { name: 'Sentadilla', g: 'Pierna', range: [6, 10], kind: 'barra' },
     { name: 'Jaca', g: 'Pierna', range: [8, 12], kind: 'maquina' },
