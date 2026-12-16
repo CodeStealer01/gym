@@ -100,6 +100,12 @@ function persist() { try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } c
     db.over['crunch~polea'] = { w: 27, since: '2026-12-10', msg: 'Reinicio con buena técnica: empieza en 27 kg.' };
     db.fixes['notas-v1'] = true; ch = true;
   }
+  // Remo del martes 8 dic: fue en Smith, no en barra libre
+  if (!db.fixes['remo-smith-1208']) {
+    db.sessions.forEach((x) => { if (x.date === '2026-12-08' && x.sets['remo-inclinado~barra@1']) {
+      x.sets['remo-inclinado~smith@1'] = (x.sets['remo-inclinado~smith@1'] || []).concat(x.sets['remo-inclinado~barra@1']); delete x.sets['remo-inclinado~barra@1']; } });
+    db.fixes['remo-smith-1208'] = true; ch = true;
+  }
   if (ch) persist();
 })();
 
